@@ -25,7 +25,7 @@ module.exports = {
 
     // Mui
     'no-restricted-imports': [
-    'error',
+      'error',
       {
         patterns: ['@mui/*/*/*']
       }
