@@ -27,12 +27,12 @@ function Profiles() {
         <IconButton
           onClick={handleClick}
           size="small"
-          sx={{ padding: 0}}
+          sx={{ padding: 0 }}
           aria-controls={open ? 'basic-button-profiles' : undefined}
           aria-haspopup="true"
           aria-expanded={open ? 'true' : undefined}
         >
-          <Avatar sx={{ width: 32, height: 32 }} src='https://static.vecteezy.com/system/resources/thumbnails/027/951/130/small/africa-guy-3d-avatar-character-illustrations-png.png' alt='avatar'/>
+          <Avatar sx={{ width: 36, height: 36 }} src='https://static.vecteezy.com/system/resources/thumbnails/027/951/130/small/africa-guy-3d-avatar-character-illustrations-png.png' alt='avatar'/>
         </IconButton>
       </Tooltip>
       <Menu
