@@ -17,8 +17,19 @@ import DeleteForeverIcon from '@mui/icons-material/DeleteForever'
 import AddCardIcon from '@mui/icons-material/AddCard'
 import DragHandleIcon from '@mui/icons-material/DragHandle'
 import ListCards from './ListCards/ListCards'
+import { mapOrder } from '~/utils/sort'
+import { useSortable } from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
 
 function Column({ column }) {
+  const { attributes, listeners, setNodeRef, transform, transition } =
+    useSortable({ id: column._id, data: { ...column } })
+
+  const dndKitColumnStyle = {
+    transform: CSS.Transform.toString(transform),
+    transition
+  }
+
   const [anchorEl, setAnchorEl] = useState(null)
   const open = Boolean(anchorEl)
   const handleClick = (event) => {
@@ -27,8 +38,14 @@ function Column({ column }) {
   const handleClose = () => {
     setAnchorEl(null)
   }
+  const orderedCards = mapOrder(column?.cards, column?.cardOrderIds, '_id')
+
   return (
     <Box
+      ref={setNodeRef}
+      style={dndKitColumnStyle}
+      {...attributes}
+      {...listeners}
       sx={{
         minWidth: '300px',
         maxWidth: '300px',
@@ -48,7 +65,7 @@ function Column({ column }) {
           p: 2,
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'space-between'
         }}
       >
         <Typography
@@ -56,7 +73,7 @@ function Column({ column }) {
           sx={{
             fontSize: '1rem',
             fontWeight: 'bold',
-            cursor: 'pointer',
+            cursor: 'pointer'
           }}
         >
           {column?.title}
@@ -126,7 +143,7 @@ function Column({ column }) {
       </Box>
 
       {/* List Cards */}
-      <ListCards cards={column?.cards} />
+      <ListCards cards={orderedCards} />
 
       {/* Box Column Footer */}
       <Box
@@ -135,7 +152,7 @@ function Column({ column }) {
           p: 2,
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'space-between'
         }}
       >
         <Button startIcon={<AddCardIcon />}>Add new card</Button>
